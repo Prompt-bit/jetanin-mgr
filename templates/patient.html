@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="page-title icon-title">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5a1 1 0 0 0-.293-.707l-4.5-4.5A1 1 0 0 0 13.5 3H7zm6 1.414L17.586 9H13a1 1 0 0 1-1-1V4.414z"/>
+        <path d="M9 13a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1zm0 3a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2h-4a1 1 0 0 1-1-1z"/>
+    </svg>
+    My Records
+</h2>
+
+{% for record in records %}
+<div class="card">
+    <p class="field-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2l3.4 6.9L23 10l-5.5 5.3L18.8 23 12 19.4 5.2 23l1.3-7.7L1 10l7.6-1.1z"/>
+        </svg>
+        <strong>Embryo Grade:</strong> {{ record.embryo_grade }}
+    </p>
+    <p class="field-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm8 1.5V9h4.5L14 4.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15z"/>
+        </svg>
+        <strong>Notes:</strong> {{ record.notes }}
+    </p>
+    {% if record.image %}
+        <p class="field-row">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm1 3v10h12V7H6zm2.5 1.5A1.5 1.5 0 1 0 10 10a1.5 1.5 0 0 0-1.5-1.5zM7 16l3.5-3 2.5 2 2-1.5L17 16H7z"/>
+            </svg>
+            <strong>Image:</strong> <a href="{{ record.image }}" target="_blank">View Image</a>
+        </p>
+    {% endif %}
+
+    {% if record.pdf_file %}
+        <a class="field-link" href="{{ url_for('static', filename='uploads/' + record.pdf_file) }}" target="_blank">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V7h3.5L13 3.5zM8 11h8v1.5H8V11zm0 3h8v1.5H8V14z"/>
+            </svg>
+            View PDF
+        </a>
+    {% endif %}
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Embryo System - Jetanin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+        <nav>
+        {% if current_user.is_authenticated %}
+            <a class="logout-link" href="{{ url_for('logout') }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15.75 3h-7.5A2.25 2.25 0 0 0 6 5.25v13.5A2.25 2.25 0 0 0 8.25 21h7.5A2.25 2.25 0 0 0 18 18.75V16.5a.75.75 0 0 0-1.5 0v2.25a.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75V5.25c0-.414.336-.75.75-.75h7.5c.414 0 .75.336.75.75V7.5a.75.75 0 0 0 1.5 0V5.25A2.25 2.25 0 0 0 15.75 3z"/>
+                    <path d="M21.53 11.47l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H11.25a.75.75 0 0 0 0 1.5h7.94l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3a.75.75 0 0 0 0-1.06z"/>
+                </svg>
+                Logout
+            </a>
+        {% endif %}
+    </nav>
+</body>
+</html>

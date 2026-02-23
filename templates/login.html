@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+<div class="card">
+    <h2 class="icon-title">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a1 1 0 0 1 1 1v3h3a1 1 0 1 1 0 2h-3v3a1 1 0 1 1-2 0V8H8a1 1 0 1 1 0-2h3V3a1 1 0 0 1 1-1z"/>
+            <path d="M5 8.5A2.5 2.5 0 0 1 7.5 6h9A2.5 2.5 0 0 1 19 8.5v9A2.5 2.5 0 0 1 16.5 20h-9A2.5 2.5 0 0 1 5 17.5v-9z"/>
+        </svg>
+        Clinic Login
+    </h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <div class="password-wrapper">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>
+        <br>
+        <button type="submit">Login</button>
+    </form>
+</div>
+</div>
+<script>
+function togglePassword() {
+    const passwordField = document.getElementById("password");
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+    } else {
+        passwordField.type = "password";
+    }
+}
+</script>
+{% endblock %}
