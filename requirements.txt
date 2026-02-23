@@ -2,4 +2,3 @@ flask
 gunicorn
 flask-sqlalchemy
 flask_login
-werkzeug.security
